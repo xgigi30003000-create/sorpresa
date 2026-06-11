@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vuoi uscire con me? ❤️</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: #4c1c24;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            position: relative;
+            transition: all 0.5s ease;
+        }
+
+        h2 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #ff4d6d;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            height: 50px;
+            position: relative;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        #btn-si {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        #btn-si:hover {
+            transform: scale(1.1);
+            background-color: #ff758f;
+        }
+
+        #btn-no {
+            background-color: #a3a3a3;
+            color: white;
+            position: absolute;
+            transition: all 0.2s ease;
+        }
+
+        /* Opzioni cibo */
+        .food-option {
+            display: block;
+            background: #fff0f3;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 10px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: 0.3s;
+            font-weight: 600;
+        }
+
+        .food-option:hover {
+            background: #ffccd5;
+        }
+
+        input[type="radio"] {
+            display: none;
+        }
+
+        input[type="radio"]:checked + span {
+            color: #ff4d6d;
+        }
+
+        input[type="radio"]:checked + .food-option {
+            border-color: #ff4d6d;
+            background: #ffccd5;
+        }
+
+        /* Input Orario */
+        input[type="time"] {
+            padding: 10px;
+            font-size: 18px;
+            border: 2px solid #ff4d6d;
+            border-radius: 10px;
+            margin: 20px 0;
+            color: #4c1c24;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .heart-icon {
+            font-size: 50px;
+            color: #ff4d6d;
+            animation: beat 1s infinite alternate;
+        }
+
+        @keyframes beat {
+            to { transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- FASE 1: LA DOMANDA -->
+    <div id="fase1" class="card">
+        <div class="heart-icon">❤️</div>
+        <h2>Vuoi uscire con me domani? 🌹</h2>
+        <div class="btn-container">
+            <button id="btn-si" onclick="prossimaFase(2)">SÌ!</button>
+            <button id="btn-no" onmouseover="scappaNo()" onclick="scappaNo()">NO</button>
+        </div>
+    </div>
+
+    <!-- FASE 2: COSA SI MANGIA -->
+    <div id="fase2" class="card hidden">
+        <h2>Sapevo che avresti detto di sì! 😏<br><br>Cosa ti va di mangiare?</h2>
+        
+        <label>
+            <input type="radio" name="cibo" value="Pizza">
+            <div class="food-option">🍕 Pizza</div>
+        </label>
+        <label>
+            <input type="radio" name="cibo" value="Sushi">
+            <div class="food-option">🍣 Sushi</div>
+        </label>
+        <label>
+            <input type="radio" name="cibo" value="Hamburger">
+            <div class="food-option">🍔 Hamburger & Patatine</div>
+        </label>
+        <label>
+            <input type="radio" name="cibo" value="Dolce">
+            <div class="food-option">Gelato / Dolce 🍦</div>
+        </label>
+
+        <button id="btn-si" style="margin-top: 20px;" onclick="prossimaFase(3)">Continua ➔</button>
+    </div>
+
+    <!-- FASE 3: L'ORARIO -->
+    <div id="fase3" class="card hidden">
+        <h2>Perfetto! A che ora passo a prenderti? 🕒</h2>
+        <p>Scegli il tuo orario di libertà:</p>
+        
+        <input type="time" id="orario-scelto" value="20:00">
+        
+        <br>
+        <button id="btn-si" onclick="fatto()">Conferma Appuntamento ❤️</button>
+    </div>
+
+    <!-- FASE FINALE: RIEPILOGO -->
+    <div id="fase-finale" class="card hidden">
+        <div class="heart-icon">✨🎉</div>
+        <h2>Appuntamento Confermato!</h2>
+        <p style="margin-top: 15px; font-size: 18px;" id="riepilogo-testo"></p>
+        <p style="margin-top: 15px; font-weight: bold; color: #ff4d6d;">Ci vediamo domani! 🥰</p>
+    </div>
+
+    <script>
+        // Funzione per far scappare il tasto NO
+        function scappaNo() {
+            const btnNo = document.getElementById('btn-no');
+            
+            // Genera posizioni casuali ma limitate all'area dello schermo visibile vicino alla card
+            const x = Math.random() * (window.innerWidth - btnNo.offsetWidth - 40) + 20;
+            const y = Math.random() * (window.innerHeight - btnNo.offsetHeight - 40) + 20;
+            
+            // Rende il bottone fixed così si sposta ovunque nello schermo
+            btnNo.style.position = 'fixed';
+            btnNo.style.left = x + 'px';
+            btnNo.style.top = y + 'px';
+        }
+
+        // Funzione per cambiare schermata
+        function prossimaFase(fase) {
+            document.getElementById('fase1').classList.add('hidden');
+            document.getElementById('fase2').classList.add('hidden');
+            document.getElementById('fase3').classList.add('hidden');
+
+            if(fase === 2) {
+                document.getElementById('fase2').classList.remove('hidden');
+            } else if(fase === 3) {
+                // Controllo se ha scelto il cibo, altrimenti mette un default
+                const ciboSelezionato = document.querySelector('input[name="cibo"]:checked');
+                if(!ciboSelezionato) {
+                    alert("Scegli qualcosa da mangiare, non puoi rimanere a digiuno! 😋");
+                    document.getElementById('fase2').classList.remove('hidden');
+                    return;
+                }
+                document.getElementById('fase3').classList.remove('hidden');
+            }
+        }
+
+        // Schermata finale con riepilogo
+        function fatto() {
+            document.getElementById('fase3').classList.add('hidden');
+            document.getElementById('fase-finale').classList.remove('hidden');
+
+            const cibo = document.querySelector('input[name="cibo"]:checked').value;
+            const orario = document.getElementById('orario-scelto').value;
+
+            document.getElementById('riepilogo-testo').innerHTML = `Domani mangeremo <b>${cibo}</b><br>e sarò da te per le <b>${orario}</b>!`;
+        }
+    </script>
+</body>
+</html>
