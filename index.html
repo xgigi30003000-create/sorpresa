@@ -3,208 +3,242 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vuoi uscire con me? ❤️</title>
+    <title>Richiesta Speciale ✈️</title>
     <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg-gradient: linear-gradient(135deg, #f8fafc, #e2e8f0);
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --card-bg: #ffffff;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: '-apple-system', BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
         }
 
         body {
-            background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
-            height: 100vh;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            overflow: hidden;
-            color: #4c1c24;
+            overflow-x: hidden;
         }
 
-        .card {
-            background: white;
-            padding: 30px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        .container {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
             text-align: center;
-            max-width: 400px;
+            max-width: 480px;
             width: 90%;
-            position: relative;
-            transition: all 0.5s ease;
+            transition: all 0.4s ease;
         }
 
         h2 {
-            font-size: 24px;
-            margin-bottom: 20px;
-            color: #ff4d6d;
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--text-main);
         }
 
-        .btn-container {
+        p {
+            color: var(--text-muted);
+            font-size: 16px;
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+
+        .btn-group {
             display: flex;
             justify-content: center;
-            align-items: center;
-            gap: 20px;
+            gap: 16px;
             margin-top: 20px;
-            height: 50px;
-            position: relative;
         }
 
-        button {
-            padding: 12px 25px;
-            font-size: 18px;
+        button, .submit-btn {
+            padding: 12px 32px;
+            font-size: 16px;
+            font-weight: 600;
             border: none;
-            border-radius: 50px;
+            border-radius: 8px;
             cursor: pointer;
-            font-weight: bold;
-            transition: transform 0.2s;
-        }
-
-        #btn-si {
-            background-color: #ff4d6d;
-            color: white;
-        }
-
-        #btn-si:hover {
-            transform: scale(1.1);
-            background-color: #ff758f;
-        }
-
-        #btn-no {
-            background-color: #a3a3a3;
-            color: white;
-            /* Rimosso position: absolute da qui per tenerlo affiancato all'inizio */
             transition: all 0.2s ease;
         }
 
-        /* Opzioni cibo */
-        .food-option {
-            display: block;
-            background: #fff0f3;
-            padding: 12px;
-            margin: 10px 0;
-            border-radius: 10px;
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        /* Il tasto NO inizialmente non risponde ai click e mostra il cursore di blocco */
+        .btn-disabled {
+            background-color: #cbd5e1;
+            color: #94a3b8;
+            cursor: not-allowed;
+            pointer-events: none; 
+        }
+
+        /* Stile opzioni mete */
+        .grid-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .destination-card {
+            background: #f1f5f9;
+            padding: 16px;
+            border-radius: 8px;
+            font-weight: 600;
             cursor: pointer;
             border: 2px solid transparent;
-            transition: 0.3s;
-            font-weight: 600;
+            transition: all 0.2s ease;
         }
 
-        .food-option:hover {
-            background: #ffccd5;
+        .destination-card:hover {
+            background: #e2e8f0;
         }
 
-        input[type="radio"] {
-            display: none;
-        }
-
-        input[type="radio"]:checked + span {
-            color: #ff4d6d;
-        }
-
-        input[type="radio"]:checked + .food-option {
-            border-color: #ff4d6d;
-            background: #ffccd5;
-        }
-
-        /* Input Orario */
-        input[type="time"] {
-            padding: 10px;
-            font-size: 18px;
-            border: 2px solid #ff4d6d;
-            border-radius: 10px;
-            margin: 20px 0;
-            color: #4c1c24;
+        /* Opzione CASA gigante */
+        #opt-casa {
+            font-size: 24px;
+            padding: 24px;
+            background-color: #f8fafc;
+            border: 2px dashed #94a3b8;
+            transition: all 0.3s ease;
         }
 
         .hidden {
-            display: none;
+            display: none !important;
         }
 
-        .heart-icon {
-            font-size: 50px;
-            color: #ff4d6d;
-            animation: beat 1s infinite alternate;
+        /* Form di riepilogo */
+        .info-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 16px;
+            text-align: left;
+            margin-bottom: 20px;
         }
 
-        @keyframes beat {
-            to { transform: scale(1.1); }
+        .info-box ul {
+            list-style: none;
+            margin-top: 8px;
+        }
+
+        .info-box li {
+            padding: 6px 0;
+            border-bottom: 1px solid #f1f5f9;
+            color: var(--text-main);
+            font-size: 15px;
+        }
+
+        .input-date {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            color: var(--text-main);
+            outline: none;
+            margin-bottom: 20px;
+        }
+
+        .input-date:focus {
+            border-color: var(--primary);
+        }
+
+        .alert-text {
+            color: #ef4444;
+            font-weight: 600;
+            margin: 15px 0;
+            font-size: 15px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
     </style>
 </head>
 <body>
 
-    <div id="fase1" class="card">
-        <div class="heart-icon">❤️</div>
-        <h2>Vuoi uscire con me domani? 🌹</h2>
-        <div class="btn-container">
-            <button id="btn-si" onclick="prossimaFase(2)">SÌ!</button>
-            <button id="btn-no" onmouseover="scappaNo()" onclick="scappaNo()">NO</button>
+    <div id="fase1" class="container">
+        <h2>Mamma, ho una proposta per te... 🙏</h2>
+        <p>Posso andare in vacanza con il mio ragazzo quest'estate?</p>
+        <div class="btn-group">
+            <button class="btn-primary" onclick="cambiaFase(2)">SÌ</button>
+            <button class="btn-disabled">NO</button>
         </div>
     </div>
 
-    <div id="fase2" class="card hidden">
-        <h2>Sapevo che avresti detto di sì! 😏<br><br>Cosa ti va di mangiare?</h2>
+    <div id="fase2" class="container hidden">
+        <h2>Che bello! Scegliamo la meta 🌍</h2>
+        <p>Ecco alcune idee interessanti in Europa:</p>
         
-        <label>
-            <input type="radio" name="cibo" value="Pizza">
-            <div class="food-option">🍕 Pizza</div>
-        </label>
-        <label>
-            <input type="radio" name="cibo" value="Sushi">
-            <div class="food-option">🍣 Sushi</div>
-        </label>
-        <label>
-            <input type="radio" name="cibo" value="Hamburger">
-            <div class="food-option">🍔 Hamburger & Patatine</div>
-        </label>
-        <label>
-            <input type="radio" name="cibo" value="Dolce">
-            <div class="food-option">Gelato / Dolce 🍦</div>
-        </label>
+        <div class="grid-options">
+            <div id="opt-casa" class="destination-card" onclick="riduciCasa()">🏠 Restare a Casa</div>
+            
+            <div class="destination-card" onclick="selezionaMeta('Parigi 🗼')">Parigi 🗼</div>
+            <div class="destination-card" onclick="selezionaMeta('Barcellona 🏖️')">Barcellona 🏖️</div>
+            <div class="destination-card" onclick="selezionaMeta('Santorini 🇬🇷')">Santorini 🇬🇷</div>
+            <div class="destination-card" onclick="selezionaMeta('Londra 🎡')">Londra 🎡</div>
+        </div>
 
-        <button id="btn-si" style="margin-top: 20px;" onclick="prossimaFase(3)">Continua ➔</button>
+        <p id="messaggio-mamma" class="alert-text hidden">Per favore mamma, scegli un'opzione che farà contenta tua figlia! 🥺</p>
     </div>
 
-    <div id="fase3" class="card hidden">
-        <h2>Perfetto! A che ora passo a prenderti? 🕒</h2>
-        <p>Scegli il tuo orario di libertà:</p>
-        
-        <input type="time" id="orario-scelto" value="20:00">
-        
-        <br>
-        <button id="btn-si" onclick="fatto()">Conferma Appuntamento ❤️</button>
-    </div>
+    <form id="fase3" class="container hidden" action="https://formspree.io/f/xknorjwl" method="POST">
+        <h2>Dettagli del Viaggio 📝</h2>
+        <p>Ecco il riepilogo organizzativo per la tua tranquillità:</p>
 
-    <div id="fase-finale" class="card hidden">
-        <div class="heart-icon">✨🎉</div>
-        <h2>Appuntamento Confermato!</h2>
-        <p style="margin-top: 15px; font-size: 18px;" id="riepilogo-testo"></p>
-        <p style="margin-top: 15px; font-weight: bold; color: #ff4d6d;">Ci vediamo domani! 🥰</p>
-    </div>
+        <input type="hidden" name="Permesso Mamma" value="SÌ (Concesso)">
+        <input type="hidden" name="Meta Selezionata" id="hidden-meta">
+
+        <div class="info-box">
+            <strong>👥 Partecipanti al viaggio:</strong>
+            <ul>
+                <li>• Io e il mio ragazzo</li>
+                <li>• Yuri e la sua ragazza</li>
+                <li>• Gigi</li>
+                <li>• Giuseppe e la sua ragazza</li>
+                <li>• Ale</li>
+                <li>• ...e altri amici di fiducia!</li>
+            </ul>
+        </div>
+
+        <label style="display: block; text-align: left; font-weight: 600; margin-bottom: 8px; color: var(--text-main);">
+            📅 Seleziona il periodo di partenza:
+        </label>
+        <input type="date" name="Data Partenza" class="input-date" required>
+
+        <input type="hidden" name="_next" value="https://google.com">
+
+        <button type="submit" class="btn-primary submit-btn" style="width: 100%;">Conferma e Invia a Gigi ❤️</button>
+    </form>
 
     <script>
-        // Funzione per far scappare il tasto NO
-        function scappaNo() {
-            const btnNo = document.getElementById('btn-no');
-            
-            // Genera posizioni casuali ma limitate all'area dello schermo visibile vicino alla card
-            const x = Math.random() * (window.innerWidth - btnNo.offsetWidth - 40) + 20;
-            const y = Math.random() * (window.innerHeight - btnNo.offsetHeight - 40) + 20;
-            
-            // Diventa fixed SOLO quando viene attivata la funzione, così si sposta ovunque
-            btnNo.style.position = 'fixed';
-            btnNo.style.left = x + 'px';
-            btnNo.style.top = y + 'px';
-        }
+        let clickCasa = 0;
+        let metaScelta = "";
 
-        // Funzione per cambiare schermata
-        function prochaineFase(fase) {
-            // Nota: ho corretto il typo nel nome richiamato dai bottoni (prossimaFase)
-        }
-        
-        // Manteniamo il nome corretto per i passaggi di fase
-        function prossimaFase(fase) {
+        function cambiaFase(fase) {
             document.getElementById('fase1').classList.add('hidden');
             document.getElementById('fase2').classList.add('hidden');
             document.getElementById('fase3').classList.add('hidden');
@@ -212,25 +246,35 @@
             if(fase === 2) {
                 document.getElementById('fase2').classList.remove('hidden');
             } else if(fase === 3) {
-                const ciboSelezionato = document.querySelector('input[name="cibo"]:checked');
-                if(!ciboSelezionato) {
-                    alert("Scegli qualcosa da mangiare, non puoi rimanere a digiuno! 😋");
-                    document.getElementById('fase2').classList.remove('hidden');
-                    return;
-                }
                 document.getElementById('fase3').classList.remove('hidden');
             }
         }
 
-        // Schermata finale con riepilogo
-        function fatto() {
-            document.getElementById('fase3').classList.add('hidden');
-            document.getElementById('fase-finale').classList.remove('hidden');
+        // Funzione gestione tasto CASA (diventa piccolo, poi scompare al secondo click)
+        function riduciCasa() {
+            clickCasa++;
+            const casaElement = document.getElementById('opt-casa');
+            const messaggio = document.getElementById('messaggio-mamma');
 
-            const cibo = document.querySelector('input[name="cibo"]:checked').value;
-            const orario = document.getElementById('orario-scelto').value;
+            if (clickCasa === 1) {
+                // Primo click: si rimpicciolisce sensibilmente
+                casaElement.style.fontSize = '12px';
+                casaElement.style.padding = '8px';
+                casaElement.style.opacity = '0.6';
+            } else if (clickCasa === 2) {
+                // Secondo click: scompare e mostra il messaggio affettuoso
+                casaElement.classList.add('hidden');
+                messaggio.classList.remove('hidden');
+            }
+        }
 
-            document.getElementById('riepilogo-testo').innerHTML = `Domani mangeremo <b>${cibo}</b><br>e sarò da te per le <b>${orario}</b>!`;
+        // Selezione delle mete reali
+        function selezionaMeta(meta) {
+            metaScelta = meta;
+            // Inserisce il valore nel campo nascosto del form per l'email
+            document.getElementById('hidden-meta').value = metaScelta;
+            // Passa alla schermata finale
+            cambiaFase(3);
         }
     </script>
 </body>
